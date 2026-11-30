@@ -106,7 +106,7 @@ else // si es caja u511 soleniod valve controller
 		//Insertando la informacion tomada del Json en la base de datos
 		$sql = "INSERT INTO unidades_lastortolas
 		( unidad_id, ESTADO, VOLUMEN, CAUDAL, SENAL, VOLTAJE, `DATETIME`, ESTADO2, VOLUMEN2, CAUDAL2, SINCRONIZANDO)
-		VALUES( ".$UnidadExistente->get_id().", '{$NewESTADO}' ,'{$NewVOLUMEN}','{$NewCAUDAL}','0','{$NewBATNIVEL}','{$FechaActualString}' , '{$NewESTADO}' ,'{$NewVOLUMEN}','{$NewCAUDAL}','{$IsSincronizando}');";
+		VALUES( ".$UnidadExistente->get_id().", '{$NewESTADO}' ,'{$NewVOLUMEN}','{$NewCAUDAL}','{$NewSenal}','{$NewBATNIVEL}','{$FechaActualString}' , '{$NewESTADO}' ,'{$NewVOLUMEN}','{$NewCAUDAL}','{$IsSincronizando}');";
 
 		$result = $Model->executeSQL($sql);
 		
