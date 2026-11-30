@@ -80,6 +80,8 @@ else // si es caja u511 soleniod valve controller
 			$IsSincronizando = '1';
 		}	
 		//Tomando datos desde el Json
+		// Senal (rssi)
+		$NewSenal =  (property_exists($obj,'rssi') && isset($obj->rssi) ) ? $obj->rssi : ($UnidadExistente->Senal ?? '0');
 		//Nivel de bateria
 		$NewBATNIVEL =  (property_exists($obj,'battery') && isset($obj->battery) ) ? $obj->battery : ($UnidadExistente->BatNivel ?? '0');
 		//Valve1
