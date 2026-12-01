@@ -41,24 +41,23 @@ class AppSmartbox
 
   async GetMqttBridgeApp(){
     
-    appModel.RefreshExternalApps_monitor();
+    await appModel.RefreshExternalApps_monitor();
+
+    let UnidadGatwayLT= await GetGatewayLTStatus();
     let footer = document.getElementById('footer');
     let MqttBridgeApp = appModel.ExternalApps_monitor.find( App => App.Id == 2 );
 
     let now = new Date(new Date().toLocaleString('en', {timeZone: 'America/Santiago'}))
     let LastUpdateInMinutes =   Math.floor((now -  new Date( MqttBridgeApp.LastUpdate )) / 60000);
+    let LastUpdateInMinutesGateway = Math.floor((now -  new Date( UnidadGatwayLT.UltimaActualizacion )) / 60000);
 
-    if( LastUpdateInMinutes > 2  )
-    {
-      footer.className = "fixed-bottom bg-danger text-white p-1";
-      footer.innerHTML= `Bridge DESCONECTADO <i class="bi bi-exclamation-triangle-fill text-warning fs-5"></i>`;
-    }
-    else
-    {
-      footer.className = "fixed-bottom bg-light p-1 ";
-      footer.innerHTML= `Bridge Online <i class="bi bi-check-circle-fill text-success fs-5"></i>`;
-    }  
-
+    let BridgeDesconectado = LastUpdateInMinutes > 2;
+    let GatewayLTDesconectado = LastUpdateInMinutesGateway > 7;
+    footer.className =  ( BridgeDesconectado ||  GatewayLTDesconectado ) ? "fixed-bottom bg-danger text-white p-1" : "fixed-bottom bg-light text-dark p-1 ";
+    let BridgeStatusMessage =  BridgeDesconectado ?   `Bridge DESCONECTADO <i class="bi bi-exclamation-triangle-fill text-warning fs-5"></i>  ` : `Bridge Online <i class="bi bi-check-circle-fill text-success fs-5"></i>  ` ;
+    let GatewayLTMessage =  GatewayLTDesconectado ?   `GatewayLT DESCONECTADO <i class="bi bi-exclamation-triangle-fill text-warning fs-5"></i>  ` : `GatewayLT Online <i class="bi bi-check-circle-fill text-success fs-5"></i>  ` ;
+    
+    footer.innerHTML= BridgeStatusMessage + GatewayLTMessage;
   }
 
 
@@ -82,7 +81,7 @@ class AppSmartbox
 
             if(!SendedToast)
             {
-              let eventMessageType =  appModel.eventMessageType.find( emt => emt.Id == e.Id_MessageType ); 
+              let eventMessageType =  appModel.eventMessagesTypes.find( emt => emt.Id == e.Id_MessageType ); 
               let  Cuartel = appModel.Cuarteles.find( c => c.Id_unidad == e.Id_unidad ); 
               let  Unidad = appModel.Unidades.find( u => u.Id == e.Id_unidad );
               const ToastTitle = `Alerta ${eventMessageType.Name} en ` + ( Cuartel ? Cuartel.Name : (Unidad ? Unidad.tag : e.Id_unidad ) )  ;

@@ -725,7 +725,7 @@ class CuartelesPage extends Page
 				}
 				Activity = FieldActivity(rowU.UltimaActualizacion);
 				BateryLevel =	FieldBattery(rowU.BatNivel);
-				Signal = FieldSignal(rowU.Senal, rowU.UltimaActualizacion);		
+				Signal = FieldSignal(rowU);		
 			}		
 			
 			dataTable.push({Ubicacion: Ubicacion ,Serie: Serie,Estado: Estado,Activity: Activity,BateryLevel: BateryLevel, Signal: Signal,Caudal: Caudal,Volumen: Volumen});
@@ -742,7 +742,7 @@ class CuartelesPage extends Page
 					Volumen = FieldVolumen(rowU);				
 					Activity = FieldActivity(rowU.UltimaActualizacion);
 					BateryLevel =	FieldBattery(rowU.BatNivel);
-					Signal = FieldSignal(rowU.Senal, rowU.UltimaActualizacion);		
+					Signal = FieldSignal(rowU);		
 				}		
 				dataTable.push({Ubicacion: Ubicacion ,Serie: Serie,Estado: Estado,Activity: Activity,BateryLevel: BateryLevel, Signal: Signal,Caudal: Caudal,Volumen: Volumen});
 			}

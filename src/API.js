@@ -572,6 +572,18 @@ async function GetExternalApps_monitor( )
 
 	}
 
+	async function GetGatewayLTStatus( )
+	{
+		var URL = UrlBase +"/ApiController/unidad/GetGatewayLT.php"
+		return $.ajax({
+            url:URL,    //the page containing php script
+            type: "post",    //request 
+			dataType:'json',
+
+		}).then(function(response){ return response; });
+
+	}
+
 async function GetEventMessages( )
 	{
 		
@@ -910,38 +922,95 @@ function FieldVolumen( Unidad ) {
 	else return '';
 }
 
-function FieldSignal( level , FechaUltimaActualizacion ) {
+function FieldSignal( Unidad ) {
 	  
 	  		var ImgUrl;
-			let SignalLevel = parseInt(level);
+			let SignalLevel = parseInt(Unidad.Senal);
 
-			if( FieldActivity(FechaUltimaActualizacion).includes("Dias") )
+			if( FieldActivity(Unidad.UltimaActualizacion).includes("Dias") )
 			{
 				return '<i class="bi bi-wifi-off text-danger fs-3"></i>';
 			}
 
-			switch (true) {
-			
-			case SignalLevel < 32 && SignalLevel >= 26:
+			if( Unidad.id_unidadTipo == 2 || Unidad.id_unidadTipo == 1 ) // Sirecor7600 Estanque7600
+			{
+				switch (true) {
 				
-				return '<i class="bi bi-reception-4 text-success fs-3"></i>';
+				case SignalLevel < 32 && SignalLevel >= 26:
+					
+					return '<i class="bi bi-reception-4 text-success fs-3"></i>';
 
-			case SignalLevel < 26 && SignalLevel >= 21:
+				case SignalLevel < 26 && SignalLevel >= 21:
+					
+					return '<i class="bi bi-reception-3 text-success fs-3"></i>';
 				
-				return '<i class="bi bi-reception-3 text-success fs-3"></i>';
+				case SignalLevel < 21 && SignalLevel >= 16:
 			
-			case SignalLevel < 21 && SignalLevel >= 16:
-		
-				return '<i class="bi bi-reception-2 text-warning fs-3"></i>'; 
-			
-			case SignalLevel < 16 :
-			
-				return  '<i class="bi bi-reception-1 text-danger fs-3"></i>'; 
-			
-			default:
-				// Code to execute if expression matches no cases
-				return 'NULL';
+					return '<i class="bi bi-reception-2 text-warning fs-3"></i>'; 
+				
+				case SignalLevel < 16 :
+				
+					return  '<i class="bi bi-reception-1 text-danger fs-3"></i>'; 
+				
+				default:
+					// Code to execute if expression matches no cases
+					return 'NULL';
+				}
 			}
+
+			if( Unidad.id_unidadTipo == 3) // milesight
+			{
+				switch (true) {
+				
+				case  SignalLevel >= -70:
+					
+					return '<i class="bi bi-reception-4 text-success fs-3"></i>';
+
+				case SignalLevel < -70 && SignalLevel >= -90:
+					
+					return '<i class="bi bi-reception-3 text-success fs-3"></i>';
+				
+				case SignalLevel < -90 && SignalLevel >= -105:
+			
+					return '<i class="bi bi-reception-2 text-warning fs-3"></i>'; 
+				
+				case SignalLevel < -105 :
+				
+					return  '<i class="bi bi-reception-1 text-danger fs-3"></i>'; 
+				
+				default:
+					// Code to execute if expression matches no cases
+					return 'NULL';
+				}
+			}
+
+			if( Unidad.id_unidadTipo == 6) // ESP8266 devices
+			{
+				switch (true) {
+				
+				case  SignalLevel >= -50:
+					
+					return '<i class="bi bi-reception-4 text-success fs-3"></i>';
+
+				case SignalLevel < -50 && SignalLevel >= -67:
+					
+					return '<i class="bi bi-reception-3 text-success fs-3"></i>';
+				
+				case SignalLevel < -67 && SignalLevel >= -75:
+			
+					return '<i class="bi bi-reception-2 text-warning fs-3"></i>'; 
+				
+				case SignalLevel < -75 :
+				
+					return  '<i class="bi bi-reception-1 text-danger fs-3"></i>'; 
+				
+				default:
+					// Code to execute if expression matches no cases
+					return 'NULL';
+				}
+			}
+
+
 }
 
 
