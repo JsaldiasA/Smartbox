@@ -20,7 +20,7 @@ $allKeys = array_keys((array)$UpdatedObj);
 
 foreach ($allKeys as $key ) 
 {
-	$UpdatedObj->$key = (($_POST[$key] == null)? $obj->$key : $_POST[$key]);
+	$UpdatedObj->$key = ((isset($_POST[$key])) ? $_POST[$key] : $obj->$key);
 }
 
 
