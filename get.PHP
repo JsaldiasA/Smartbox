@@ -91,7 +91,7 @@ if (isset($_GET['name']) )
     }
     else
     {   
-        if( $unidadObj->Estado != $ESTADO )  // evento cambio de estado.
+        if( $unidadObj->Estado != $ESTADO && $unidadObj->id_unidadTipo != null )  // evento cambio de estado.
         {
           $messageType = $model->MYSQLSelectWHERE('eventmessagetype','Id','1')[0];
 
