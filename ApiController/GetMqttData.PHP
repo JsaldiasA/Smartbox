@@ -85,10 +85,10 @@ else // si es caja u511 soleniod valve controller
 		//Nivel de bateria
 		$NewBATNIVEL =  (property_exists($obj,'battery') && isset($obj->battery) ) ? $obj->battery : ($UnidadExistente->BatNivel ?? '0');
 		//Valve1
-		$NewESTADO = (property_exists($obj,'valve_1') && isset($obj->valve_1) ) ? $obj->valve_1 : $UnidadExistente->Estado ;
+		$NewESTADO = (property_exists($obj,'valve_1') && isset($obj->valve_1) ) ? ($obj->valve_1 == '1' ? 'ON':'OFF'): $UnidadExistente->Estado ;
 		$NewVOLUMEN = (property_exists($obj,'valve_2_pulse') && isset($obj->valve_2_pulse) ) ? $obj->valve_2_pulse :  ( $UnidadExistente->Volumen ?? '0'); // TODO: utilizando V2 para volumen, falta hacer el cambio
 		//Valve2
-		$NewESTADO2 = (property_exists($obj,'valve_2') && isset($obj->valve_2) ) ? $obj->valve_2 : $UnidadExistente->Estado2 ;
+		$NewESTADO2 = (property_exists($obj,'valve_2') && isset($obj->valve_2) ) ? ($obj->valve_1 == '1' ? 'ON':'OFF') : $UnidadExistente->Estado2 ;
 		$NewVOLUMEN2 = (property_exists($obj,'valve_2_pulse') && isset($obj->valve_2_pulse) ) ? $obj->valve_2_pulse : ( $UnidadExistente->Volumen2 ?? '0');
 	
 		
@@ -117,7 +117,7 @@ else // si es caja u511 soleniod valve controller
           $messageType = $Model->MYSQLSelectWHERE('eventmessagetype','Id','1')[0];
           $NewObj = new eventmessageDbEntity();
           $NewObj->Id = '0' ;
-          $NewObj->MessageText = '{ "NewStatus": "'.(($NewESTADO == '1') ? 'ON' : 'OFF').'", "LastStatus": "'. $UnidadExistente->Estado .'"  }';
+          $NewObj->MessageText = '{ "NewStatus": "'.$NewESTADO.'", "LastStatus": "'. $UnidadExistente->Estado .'"  }';
           $NewObj->CreationDate = $FechaActualString;
           $NewObj->Id_MessageType = '1';
           $NewObj->Id_unidad		 = $UnidadExistente->Id;
@@ -128,7 +128,7 @@ else // si es caja u511 soleniod valve controller
         }
 
 		// Caudal con valvula off (VOF)
-		if( $NewCAUDAL && $NewESTADO == "0" && (float)$NewCAUDAL > 0 ) { // Alerta (VOF), caudal con valvula off
+		if( $NewCAUDAL && $NewESTADO == "OFF" && (float)$NewCAUDAL > 0 ) { // Alerta (VOF), caudal con valvula off
 		
 			$unidadEM = $Model->MYSQLSelectWHERE('eventmessage','Id_unidad',$UnidadExistente->Id );
 			$lastVOFmessage = null;
@@ -163,7 +163,7 @@ else // si es caja u511 soleniod valve controller
 			}
 		}
 		// Alerta de volumen Maximo alcanzado (VMax)
-		if( $NewVOLUMENEnLitros && $NewESTADO == "1" && ( $UnidadExistente->VolMax != null || $UnidadExistente->VolMax != '' ) && ( (int)$NewVOLUMENEnLitros > (int)$UnidadExistente->VolMax ) ) //Alerta Volumen Maximo
+		if( $NewVOLUMENEnLitros && $NewESTADO == "ON" && ( $UnidadExistente->VolMax != null || $UnidadExistente->VolMax != '' ) && ( (int)$NewVOLUMENEnLitros > (int)$UnidadExistente->VolMax ) ) //Alerta Volumen Maximo
 		{	
 			$unidadEM = $Model->MYSQLSelectWHERE('eventmessage','Id_unidad',$UnidadExistente->Id );
 			$lastVMAXmessage = null;
