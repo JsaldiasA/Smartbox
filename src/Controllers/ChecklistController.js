@@ -45,10 +45,9 @@ class ChecklistController {
 
 	async UpdateChecklist( ObjData )	{
 
-
 	await	$.ajax(
 		{
-    		url:`https://smartbox.eco3.cl/ApiController/checklist/checklistUpdate.php`,
+    		url:UrlBase+`/ApiController/checklist/checklistUpdate.php`,
     		type:"post",
 			dataType:'text',
 			data: ObjData,

@@ -48,7 +48,7 @@ class RfvTicketController {
 			var Id_RfvTicketPriority = f.options[f.selectedIndex].value; 
 
 			let URL_foto= document.getElementById("NombreDeFoto").innerHTML == "" ? 'nofoto.jpg' : document.getElementById("NombreDeFoto").innerHTML ; 
-			URL_foto='https://smartbox.eco3.cl/checklistform/Fotos/'+URL_foto;
+			URL_foto= UrlBase+'/checklistform/Fotos/'+URL_foto;
 
 			$.ajax( {
         		url:URL,
@@ -146,7 +146,6 @@ class RfvTicketController {
    		uploadBtn.classList.add('btn-secondary'); 
 		uploadBtn.innerHTML= `<div class="spinner-border text-success" role="status"><span class="visually-hidden">Loading...</span></div>`;
 
-		
 		enviarChecklistBtn.disabled = true;
 		enviarChecklistBtn.classList.remove('btn-success');
    		 enviarChecklistBtn.classList.add('btn-secondary'); 
@@ -155,7 +154,7 @@ class RfvTicketController {
     	var form_data = new FormData();                  
     	form_data.append('file', file_data);                        
 		$.ajax({
-        url: 'https://smartbox.eco3.cl/ChecklistForm/upload.php', // <-- point to server-side PHP script 
+        url: UrlBase+'/ChecklistForm/upload.php', // <-- point to server-side PHP script 
         dataType: 'text',  // <-- what to expect back from the PHP script, if anything
         cache: false,
         contentType: false,
@@ -175,7 +174,6 @@ class RfvTicketController {
 			uploadBtn.textContent = 'Subir Foto';
 			uploadBtn.disabled = false;
 
-   		
         }
      });
 	}

@@ -10,8 +10,7 @@ class Model
 
 	 this.Zonas = Zonas;		
 	 this.Cuarteles = Cuarteles;
-	 this.eventMessage		= eventMessage;
-	 this.UltimosRegistros = UltimosRegistros;
+	 this.eventMessage	= eventMessage;
 	 this.Unidades =  Unidades;
    this.ChecklistsNew = ChecklistsNew;	
    this.eventMessagesTypes = eventMessagesTypes;	
@@ -49,12 +48,6 @@ class Model
   {
 	let eventMessage = await GetEventMessages();
 	this.eventMessage	= eventMessage;
-  }
-
-  async  RefreshUltimosRegistros()
-  {
-	let UltimosRegistros = await GetUltimosRegistros();
-	this.UltimosRegistros	= UltimosRegistros;
   }
 
    async RefreshUnidades()

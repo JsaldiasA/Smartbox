@@ -60,16 +60,17 @@ class CuartelesPage extends Page
 
 	async  GetStatusTable( unidad_id )
 	{
-		let thisUnidad = appModel.Unidades.find(t => t.Id == unidad_id) ;
+		await appModel.RefreshUnidades();
+		let thisUnidad = new CuartelesTableRow( appModel.Unidades.find(t => t.Id == unidad_id) ) ;
 		let UltimoRegistro = await ThisApp.CuartelesPage.Controller.GetDiarioById( thisUnidad.Id_Last_RegistroDiario );
 		let headers = [ 'Ultimo registro' , ' '];
 		let DataTable = [];
 
-		DataTable.push( { Item: "Estado",  Value: FieldEstado( thisUnidad) } );
-		DataTable.push( { Item: "Caudal",  Value: UltimoRegistro['CAUDAL']} );
-		DataTable.push( { Item: "Senal",  Value: UltimoRegistro['SENAL']} );
-		DataTable.push( { Item: "Volumen",  Value: UltimoRegistro['VOLUMEN']} );
-		DataTable.push( { Item: "Último Registro", Value:  FieldActivity(UltimoRegistro['DATETIME']) } );
+		DataTable.push( { Item: "Estado",  Value: thisUnidad.FieldEstado() } );
+		DataTable.push( { Item: "Caudal",  Value:thisUnidad.FieldCaudal()} );
+		DataTable.push( { Item: "Senal",  Value: thisUnidad.FieldSignal()} );
+		DataTable.push( { Item: "Volumen",  Value:thisUnidad.FieldVolumen()} );
+		DataTable.push( { Item: "Último Registro", Value:  thisUnidad.FieldActivity() } );
 		let statusTableDiv = document.getElementById("StatusTable");
 		statusTableDiv.replaceChildren(  ThisApp.CuartelesPage.RenderTable( headers, DataTable) )
 	}	
@@ -143,7 +144,6 @@ class CuartelesPage extends Page
 			break;
 		
 		default:
-
 		}
 	}
 
@@ -156,6 +156,33 @@ class CuartelesPage extends Page
 			await this.GetMainTable( containerDiv );
 		}	
 	}
+
+	async GetSMSTable(id_unidad)
+	{
+    	let SMSforthisUnit = await this.Controller.GetSMSforthisUnit(id_unidad);
+
+			let headers = [   '<table class="table" > <thead >',
+								'<th scope="col">Id</th>',
+								'<th scope="col">SMS</th>',
+								'<th scope="col">Recibido</th>',
+								'<th scope="col">CreateTime</th>',
+								'<th scope="col"></th>',
+								'</thead><tbody>'];
+		let DataTable = [];
+		
+		if(SMSforthisUnit){
+			
+			SMSforthisUnit.forEach( sms => {
+				let Recibidostatus = sms.Recibido == '1' ? '<i class="bi bi-envelope-check-fill fs-3"></i>':`<div class="spinner-border text-success" role="status">`;
+				let EliminarBtn = `<button type="button" class="btn btn-outline-danger" onclick="ThisApp.CuartelesPage.Controller.FunctionDeleteSMS('${sms.Id}')" ><i class="bi bi-trash"></i></button>`;
+				DataTable.push( { Id: sms.Id,  SMS: sms.SMS,  Recibido: Recibidostatus, CreateTime: sms.CreateTime ,EliminarBtn: EliminarBtn } );
+		} )	;
+		}
+	
+		let SMSTable = document.getElementById("SMSTable");
+		SMSTable.replaceChildren(  ThisApp.CuartelesPage.RenderTable( headers, DataTable) );
+	}
+ 	
 
 	async CreateVerUnidadModal( Id_modal )
 	{
@@ -309,7 +336,7 @@ class CuartelesPage extends Page
 				else {
 		
 					accordionContent +='<div id="SMSTable" ></div>'; // sms table from post javascript 
-					RefreshIntervals_Ids.push(setInterval(this.Controller.GetSMSTable, 1000, unidad["Id"] ));
+					RefreshIntervals_Ids.push(setInterval(this.GetSMSTable.bind(this), 1000, unidad["Id"] ));
 
 					const GridSmS = new BootstrapGrid();
 
@@ -627,7 +654,7 @@ class CuartelesPage extends Page
 
 			appModel.Unidades.forEach(Unidad => {
 				
-				if( Unidad.Estado == '' || Unidad.Estado == 'ON' || Unidad.Estado == '1' ) {
+				if( Unidad.Estado == 'ON' ) {
 					UnidadesFiltradas.push( Unidad );
 				}
 			});
@@ -698,6 +725,7 @@ class CuartelesPage extends Page
 		const headers = [HeaderUbicacion,HeaderSerie,HeaderEstado,HeaderActivity,HeaderBateryLevel,HeaderSignal,HeaderCaudal,HeaderVolumen];
 				
 		UnidadesFiltradas.forEach(rowU => {
+
 			
 			let	Ubicacion = '',Serie = '' ,Estado= 'Sin Registros' ,Activity = '',BateryLevel = '',Signal = '',Caudal = '',Volumen = '' ;
 			let Cuartel = appModel.Cuarteles.find( c => c.Id_unidad == rowU.Id);
@@ -706,6 +734,7 @@ class CuartelesPage extends Page
 			Ubicacion = Cuartel ? Cuartel.Name : 'Sin cuartel' ;
 			let Interface = Cuartel ? Cuartel.Interface : null;
 			Serie = `<button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#${this.Id_modalUnidadVer}" data-bs-unidadid="${ rowU.Id }"  ${ Cuartel ? ( "data-bs-cuartelid=" +Cuartel.Id) : "" } >${rowU['Serie']}</button>`;
+			let tableRow = new CuartelesTableRow(rowU);
 
 			if(rowU.Id_Last_RegistroDiario)
 			{	
@@ -713,36 +742,35 @@ class CuartelesPage extends Page
 
 					case null:
 					case undefined:
-						Estado = FieldEstado(rowU);
-						Caudal = FieldCaudal(rowU);
-						Volumen = FieldVolumen(rowU);	
+						Estado = tableRow.FieldEstado();
+						Caudal = tableRow.FieldCaudal();
+						Volumen = tableRow.FieldVolumen();	
 						break;
 					case '0':
-						Estado = FieldEstado(rowU) + '(1)';
-						Caudal = FieldCaudal(rowU);
-						Volumen = FieldVolumen(rowU);	
+						Estado = tableRow.FieldEstado() + '(1)';
+						Caudal = tableRow.FieldCaudal();
+						Volumen = tableRow.FieldVolumen();	
 					break;
 				}
-				Activity = FieldActivity(rowU.UltimaActualizacion);
-				BateryLevel =	FieldBattery(rowU.BatNivel);
-				Signal = FieldSignal(rowU);		
+				Activity = tableRow.FieldActivity();
+				BateryLevel =	tableRow.FieldBattery();
+				Signal = tableRow.FieldSignal();		
 			}		
 			
 			dataTable.push({Ubicacion: Ubicacion ,Serie: Serie,Estado: Estado,Activity: Activity,BateryLevel: BateryLevel, Signal: Signal,Caudal: Caudal,Volumen: Volumen});
 		    if( CuartelEnInterface2 )
 			{
-
 				Ubicacion = CuartelEnInterface2.Name ;
 				Serie = `<button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#${this.Id_modalUnidadVer}" data-bs-unidadid="${ rowU.Id }"  ${  "data-bs-cuartelid=" +CuartelEnInterface2.Id } >${rowU['Serie']}</button>`;
 
 				if(rowU.Id_Last_RegistroDiario)
 				{	
-					Estado = FieldEstado2(rowU) + '(2)';
-					Caudal = FieldCaudal(rowU);
-					Volumen = FieldVolumen(rowU);				
-					Activity = FieldActivity(rowU.UltimaActualizacion);
-					BateryLevel =	FieldBattery(rowU.BatNivel);
-					Signal = FieldSignal(rowU);		
+					Estado = tableRow.FieldEstado2() + '(2)';
+					Caudal = tableRow.FieldCaudal();
+					Volumen = tableRow.FieldVolumen();				
+					Activity = tableRow.FieldActivity();
+					BateryLevel =	tableRow.FieldBattery();
+					Signal = tableRow.FieldSignal();		
 				}		
 				dataTable.push({Ubicacion: Ubicacion ,Serie: Serie,Estado: Estado,Activity: Activity,BateryLevel: BateryLevel, Signal: Signal,Caudal: Caudal,Volumen: Volumen});
 			}

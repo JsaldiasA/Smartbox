@@ -29,10 +29,8 @@
   			}
 	}
 
+function FunctionNuevoNumero(Id_unidad) {
 
-
-	function FunctionNuevoNumero(Id_unidad)
-	{
   		let text = "¿Está seguro de cambiar el número de la unidad?";
  		if (confirm(text) == true)
 			{
@@ -59,9 +57,9 @@
 			{
     			alert("La operación se ha cancelado.");
   			}
-	}
+}
 
-	function FunctionNuevaUbicacion(Id_unidad) {
+function FunctionNuevaUbicacion(Id_unidad) {
   		let text = "¿Está seguro de cambiar la ubicación de la unidad?";
   		if (confirm(text) == true) {
 
@@ -207,59 +205,6 @@ function FunctionCambiarVolMax(Id_unidad) {
   }
 }
 
-function FunctionCreateSMS(SMS,id_unidad) {
-  let text = "¿Está seguro de enviar un SMS?";
-  if (confirm(text) == true) {
-
-	var URL = UrlBase +"/Apicontroller/SMSToUnidades/SMSToUnidadesCreate.php";
-	var Respuesta;
-	var NuevoVolMax = document.getElementById("VolMax").value;
-	var token = document.getElementById("password").value;
-
-	var SMStoCreate = SMS == "InputSMS" ? document.getElementById("InputSMS").value : SMS;
-	$.ajax({
-            url:URL, //the page containing php script
-            type: "post", //request
-			dataType: 'text',
-			data: {
-            Id_unidad: id_unidad,
-			SMS: SMStoCreate,
-			token: token,
-        	},
-		    success: function(result){alert(result);}
-		  });
-
-  } else {
-    alert("La operación se ha cancelado.");
-  }
-
-}
-
-function FunctionDeleteSMS(Id_SMSToUnidades) {
-  let text = "¿Está seguro de eliminar un SMS?";
-  if (confirm(text) == true) {
-
-	var URL = UrlBase +"/Apicontroller/SMSToUnidades/SMSToUnidadesDelete.php";
-	var Respuesta;
-	var token = document.getElementById("password").value;
-
-	$.ajax({
-            url:URL, //the page containing php script
-            type: "post", //request
-			dataType: 'text',
-			data: {
-            Id: Id_SMSToUnidades,
-			token: token,
-        	},
-		    success: function(result){alert(result);}
-		  });
-
-  } else {
-    alert("La operación se ha cancelado.");
-  }
-}
-
-	
 async function GetChecklistByZonaName( ZonaName)
 	{
 		var URL = UrlBase +"/ApiController/Checklist/ChecklistGet.php"
@@ -618,7 +563,6 @@ async function GetEventMessagesType( )
 
 async function GetRegistrosDiarios( id_unidad )
 	{
-
 		var URL = UrlBase +"/ApiController/RegistrosDiarios/RegistrosDiariosGet.php"
 		return $.ajax({
             url:URL,    //the page containing php script
@@ -636,27 +580,6 @@ async function GetRegistrosDiarios( id_unidad )
   	  	});
 
 	}	
-
-function FunctionDeleteSMS(Id_SMSToUnidades) {
-  	let text = "¿Está seguro de eliminar un SMS?";
-  if (confirm(text) == true) {
-
-	var URL = UrlBase +"/Apicontroller/Login/CheckToken.php";
-
-	$.ajax({
-            url:URL, //the page containing php script
-            type: "get", //request
-			dataType: 'text',
-			data: {
-        	},
-		    success: function(result){alert(result);}
-		  });
-
- 	 } else {
-   		 alert("La operación se ha cancelado.");
- 	 }
-
-	}
 
 async function UpdateEventMessage( EventMsg ) {
 
@@ -783,254 +706,9 @@ function FieldFecha( date ) {
 }
 
 
-function FieldEstado( Unidad ) {
-
-	if(Unidad.Sincronizando == '1') {
-		return "Sincronizando";
-	}
-
-	switch (Unidad.Estado) {
-		case 'ON':
-		case '1':
-			return  '<div class="bg-danger text-white">ON</div>' ;
-		
-		case '0':
-			return  'OFF';
-		case null:
-		case '':
-			return  '<i class="bi bi-arrow-clockwise text-success fs-3"></i>';
-	
-		default:
-			
-			return Unidad.Estado;
-	}
-
-}
-
-function FieldEstado2( Unidad ) {
-
-	if(Unidad.Sincronizando == '1') {
-		return "Sincronizando";
-	}
-
-	switch (Unidad.Estado2) {
-		case 'ON':
-		case '1':
-			return  '<div class="bg-danger text-white">ON</div>' ;
-		
-		case '0':
-			return  'OFF';
-		case null:
-		case '':
-			return  '<i class="bi bi-arrow-clockwise text-success fs-3"></i>';
-	
-		default:
-			
-			return Unidad.Estado2;
-	}
-
-}
-   
-function FieldCaudal( Unidad ) {
-	let Caudal;
-	if(Unidad) {
-		
-		switch ( Unidad.id_unidadTipo ) {
-		case '2': //SIRECOR7600
-			Caudal = Unidad.Caudal;
-			break;
-		case '3': // milesight
-			Caudal = Unidad.FactorFlujometro != null ? (Math.round(Unidad.Caudal*Unidad.FactorFlujometro)) : (Unidad.Caudal +'(Pulsos)')
-			break;
-		default:
-			// Code to execute if expression matches no cases
-			return '';
-		}
-	}
-	else return '';
-	  
-
-	if (Unidad.Estado == '1' || Unidad.Estado == 'ON') {
-
-		if( Caudal == '999' ||  (Caudal > 140) )
-			{return  ' <div class="bg-danger text-white">Mayor a 140!</div>  ';}
-		else if( Caudal == '-999' || ((Caudal < 5) && (Unidad.Estado == '1')))
-			{return  ' <div class="bg-danger text-white">Menor a 5!</div>  ';}
-		else { return Caudal;}
-
-	} else {
-		if(  Caudal != 0 && Caudal != '' && Caudal != null ) {
-			return  ' <div class="bg-danger text-white">  Flujo con VOFF <i class="bi bi-exclamation-triangle"></i></div>  ';
-		}
-		else { return Caudal;}	
-	}
-		
-}
-
-function FieldBattery( level ) {
-	  
-	  		var ImgUrl;
-			let levelParsed = parseInt(level);
-
-			switch (true) {
-
-			case levelParsed < 101 && levelParsed >= 80:
-				// Code to execute if expression === value1
-				ImgUrl = 'src/Views/Resources/BatFull.jpg';
-				break;
-			case levelParsed < 80 && levelParsed >= 30:
-				// Code to execute if expression === value2
-				ImgUrl ='src/Views/Resources/BatMedio.jpg';
-				break;
-			case levelParsed < 30 && levelParsed >= 10:
-				// Code to execute if expression === value2
-				ImgUrl= 'src/Views/Resources/BatBajo.jpg'; 
-				break;
-			case levelParsed < 10 && levelParsed >= 1:
-			// Code to execute if expression === value2
-				ImgUrl = 'src/Views/Resources/BatEmpty.jpg'; 
-				break;
-			default:
-				// Code to execute if expression matches no cases
-				return 'NULL';
-			}
-
-			return '<div  class="d-inline" >'+level+'%</div><img  src="'+ImgUrl+'" width="30" height="20">';
-}
-
-function FieldVolumen( Unidad ) {
-	if(Unidad) {
-
-		let Volumen; 
-		switch ( Unidad.id_unidadTipo ) {
-		case '2': //SIRECOR7600
-			Volumen = Unidad.Volumen;
-			break;
-		case '3': // milesight
-			 Volumen = Unidad.FactorFlujometro != null ? (Math.round(Unidad.Volumen*Unidad.FactorFlujometro)) : (Unidad.Volumen +'(Pulsos)');
-			break;
-		default:
-			// Code to execute if expression matches no cases
-			return '';
-		}
-
-		return	(Unidad.VolMax && (Unidad.Estado == '1' || Unidad.Estado == 'ON' ) ) ? ( Volumen + `<div class="text-danger">Max: ${ Unidad.VolMax }</div>` ) : Volumen;
-	
 
 
-	}
-	else return '';
-}
 
-function FieldSignal( Unidad ) {
-	  
-	  		var ImgUrl;
-			let SignalLevel = parseInt(Unidad.Senal);
-
-			if( FieldActivity(Unidad.UltimaActualizacion).includes("Dias") )
-			{
-				return '<i class="bi bi-wifi-off text-danger fs-3"></i>';
-			}
-
-			if( Unidad.id_unidadTipo == 2 || Unidad.id_unidadTipo == 1 ) // Sirecor7600 Estanque7600
-			{
-				switch (true) {
-				
-				case SignalLevel < 32 && SignalLevel >= 26:
-					
-					return '<i class="bi bi-reception-4 text-success fs-3"></i>';
-
-				case SignalLevel < 26 && SignalLevel >= 21:
-					
-					return '<i class="bi bi-reception-3 text-success fs-3"></i>';
-				
-				case SignalLevel < 21 && SignalLevel >= 16:
-			
-					return '<i class="bi bi-reception-2 text-warning fs-3"></i>'; 
-				
-				case SignalLevel < 16 :
-				
-					return  '<i class="bi bi-reception-1 text-danger fs-3"></i>'; 
-				
-				default:
-					// Code to execute if expression matches no cases
-					return 'NULL';
-				}
-			}
-
-			if( Unidad.id_unidadTipo == 3) // milesight
-			{
-				switch (true) {
-				
-				case  SignalLevel >= -70:
-					
-					return '<i class="bi bi-reception-4 text-success fs-3"></i>';
-
-				case SignalLevel < -70 && SignalLevel >= -90:
-					
-					return '<i class="bi bi-reception-3 text-success fs-3"></i>';
-				
-				case SignalLevel < -90 && SignalLevel >= -105:
-			
-					return '<i class="bi bi-reception-2 text-warning fs-3"></i>'; 
-				
-				case SignalLevel < -105 :
-				
-					return  '<i class="bi bi-reception-1 text-danger fs-3"></i>'; 
-				
-				default:
-					// Code to execute if expression matches no cases
-					return 'NULL';
-				}
-			}
-
-			if( Unidad.id_unidadTipo == 6) // ESP8266 devices
-			{
-				switch (true) {
-				
-				case  SignalLevel >= -50:
-					
-					return '<i class="bi bi-reception-4 text-success fs-3"></i>';
-
-				case SignalLevel < -50 && SignalLevel >= -67:
-					
-					return '<i class="bi bi-reception-3 text-success fs-3"></i>';
-				
-				case SignalLevel < -67 && SignalLevel >= -75:
-			
-					return '<i class="bi bi-reception-2 text-warning fs-3"></i>'; 
-				
-				case SignalLevel < -75 :
-				
-					return  '<i class="bi bi-reception-1 text-danger fs-3"></i>'; 
-				
-				default:
-					// Code to execute if expression matches no cases
-					return 'NULL';
-				}
-			}
-
-
-}
-
-
-function GetVolverBtn(  OnclickFunction ) {
-	  
-
-	return 	`<div class="col-auto align-self-center">
-		 <button type="button" class="btn btn-primary " onclick=${ OnclickFunction } > Volver <i class="bi bi-arrow-left"></i> </button> 
-	 	</div>`;
-
-}
-
-function GetEditBtn(  OnclickFunction ) {
-	  
-
-	return 	`<div class="col p-3 d-flex justify-content-end  align-self-center ">
-	 <a href="url" onclick="${OnclickFunction};return false;" > <i class="bi bi-pencil-square fs-3"></i> </a> 
-	 </div>`;
-
-}
 
 
 function GetTitulo(  Titulo ) {
@@ -1039,15 +717,8 @@ function GetTitulo(  Titulo ) {
 
 }
 
-function DangerText( text ){
 
-	return `<div class="text-danger"><b>${text} </b></div>`
-}
 
-function WarningText( text ){
-
-	return `<div class="text-warning"><b>${text} </b></div>`
-}
 
 function CreateSelectFromObjArray(Id_name, ObjArray,valueKey,displayKey){
 
@@ -1286,7 +957,7 @@ function priorityColorText( Id_TicketPriority, text)
 					//let MdpruebaSelect =document.getElementById("MetodosDePrueba"); 
 					//let MetodoDePrueba = MdpruebaSelect.options[MdpruebaSelect.selectedIndex].value; 
 					let URL_foto= document.getElementById("NombreDeFoto").innerHTML == "" ? 'nofoto.jpg' : document.getElementById("NombreDeFoto").innerHTML ; 
-					URL_foto='https://smartbox.eco3.cl/checklistform/Fotos/'+URL_foto;
+					URL_foto= UrlBase+'/checklistform/Fotos/'+URL_foto;
 
 					if(Observaciones == "" )
 					{
@@ -1300,7 +971,7 @@ function priorityColorText( Id_TicketPriority, text)
 					
 					$.ajax(
 						{
-							url:'https://smartbox.eco3.cl/ApiController/checklist/checklistCreate.php',    //the page containing php script
+							url: UrlBase+'/ApiController/checklist/checklistCreate.php',    //the page containing php script
 							type: "post",    //request 
 							dataType: 'text',
 							data:
@@ -1343,7 +1014,7 @@ function priorityColorText( Id_TicketPriority, text)
     	var form_data = new FormData();                  
     	form_data.append('file', file_data);                        
 		$.ajax({
-        url: 'https://smartbox.eco3.cl/ChecklistForm/upload.php', // <-- point to server-side PHP script 
+        url: UrlBase+'/ChecklistForm/upload.php', // <-- point to server-side PHP script 
         dataType: 'text',  // <-- what to expect back from the PHP script, if anything
         cache: false,
         contentType: false,
@@ -1364,36 +1035,7 @@ function priorityColorText( Id_TicketPriority, text)
 	
 	}
 	
-    function 		 NumericParameterHasError(Parameter,highLimit,lowLimit) {
-		let pattern = /(^\d+\.\d+$)|(^\d+$)/; 
-	var noAjustarMsg = " ,vuelva a ajustarlo. SI NO PUEDE AJUSTARLO NO UTILICE ESTA PLACA EN TERRENO, póngase en contacto con la oficina técnica.";
-			  
-	switch (true) {
-	  case (Parameter.value == ""):
-		Parameter.value = 0;
-		return false;
-		break;
-	  case (Parameter.value == null):
-		Parameter.value = 0;
-		return false;
-		break;
-	  case (Parameter.value < lowLimit):
-		alert(Parameter.id+" no puede ser menor a "+lowLimit+" "+noAjustarMsg);		  
-		return true;
-		break;
-	  case (Parameter.value > highLimit ):
-		alert(Parameter.id+" no puede ser mayor a "+highLimit+" "+noAjustarMsg);
-		return true;
-		break;
-	  case (!pattern.test(Parameter.value)):
-		alert("Error en " +Parameter.id+". Ingrese solo valores numéricos, no se aceptan letras o caracteres en este campo. Ej: 1 ,13 ,14.2 ,13.5");
-		return true;
-		break;
-	 
-	  default:
-	    return false;
-	}	   
-}
+  
 
  function FunctionUpdateChecklistPost( Id_checklist ) 
 		{
