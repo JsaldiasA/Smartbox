@@ -295,14 +295,14 @@ class CuartelesPage extends Page
 					AbirBtn.className ='btn btn-primary';
 					let CerrarBtn = document.createElement('button');
 					CerrarBtn.className = 'btn btn-primary';
-					AbirBtn.disabled = unidad.Estado == "1" ? "disabled" : "";
-					CerrarBtn.disabled = unidad.Estado != "1" ? "disabled" : "";
+					AbirBtn.disabled = unidad.Estado == "ON" ? "disabled" : "";
+					CerrarBtn.disabled = unidad.Estado == "OFF" ? "disabled" : "";
 					AbirBtn.textContent = 'Abrir';
 					CerrarBtn.textContent ='Cerrar';
 					
 					switch (cuartel.Interface) {
 						case null:
-						case "0":
+						case "OFF":
 							AbirBtn.setAttribute( "onclick", `FunctionComandosMilesight('Abrir V0','${unidad["tag"]}')`) ;
 							CerrarBtn.setAttribute( "onclick", `FunctionComandosMilesight('Cerrar V0','${unidad["tag"]}')`);
 
@@ -310,11 +310,11 @@ class CuartelesPage extends Page
 							ComandosMilesightDefault = appModel.Comandos_Milesight.filter(C => C.Default == 1 || C.Default == null);
 							break;
 
-						case "0":
+						case "OFF":
 							ComandosMilesightDefault = appModel.Comandos_Milesight.filter(C => C.Interface == 0 || C.Interface == null);
 							break;
 
-						case "1":
+						case "ON":
 							AbirBtn.setAttribute( "onclick", `FunctionComandosMilesight('Abrir V1','${unidad["tag"]}')`) ;
 							CerrarBtn.setAttribute( "onclick", `FunctionComandosMilesight('Cerrar V1','${unidad["tag"]}')`);
 							ComandosMilesightDefault = appModel.Comandos_Milesight.filter(C => C.Interface == 1 || C.Interface == null);

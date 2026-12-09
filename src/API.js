@@ -646,7 +646,6 @@ function FieldActivityNocolor( date ) {
 			return DaysAgo.toString() + ' Dias';
 		}
 	}	
-   
 }
 
 function FieldActivity( date ) {
@@ -675,7 +674,6 @@ function FieldActivity( date ) {
 			return '<a style="color: red;">' +DaysAgo.toString() + ' Dias</a>';
 		}
 	}	
-   
 }
 
 function FieldFecha( date ) {
@@ -705,20 +703,11 @@ function FieldFecha( date ) {
    
 }
 
-
-
-
-
-
-
 function GetTitulo(  Titulo ) {
 	  
 	return 	`<div class="col p-3"><h1><b> ${Titulo}  </b></h1> </div>`;
 
 }
-
-
-
 
 function CreateSelectFromObjArray(Id_name, ObjArray,valueKey,displayKey){
 
