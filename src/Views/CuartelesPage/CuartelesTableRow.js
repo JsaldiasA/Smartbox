@@ -161,9 +161,9 @@ class CuartelesTableRow {
             if ( this.unidad.Estado == 'ON') {
 
                 if( Caudal == '999' ||  (Caudal > 140) )
-                    {return  ' <div class="bg-danger text-white">Mayor a 140!</div>  ';}
+                    {return  ` <div class="bg-danger text-white">Mayor a 140! (${Caudal})</div>  `;}
                 else if( Caudal == '-999' || (Caudal < 5))
-                    {return  ' <div class="bg-danger text-white">Menor a 5!</div>  ';}
+                    {return  ` <div class="bg-danger text-white">Menor a 5! (${Caudal})</div>  `;}
                 else { return Caudal;}
 
             } else {
