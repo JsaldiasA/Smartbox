@@ -72,13 +72,18 @@ public $Sincronizando;
     return ($factor*$volumen)/60;
   }
 
-  // function get_CaudalForMilesight( )
-  // {
-  
-    // $factor = floatval($this->FactorFlujometro);
-    // $caudal = intval($this->UltimoRegistro->get_CAUDAL());
-    // return ($factor*$caudal)/60;
-  // }
+   function get_CaudalEnLitros( )
+   {
+    if($this->id_unidadTipo == '3') {
+     $factor = floatval($this->FactorFlujometro);
+     $caudal = intval($this->UltimoRegistro->CAUDAL());
+     return $factor*$caudal;
+    }
+    else {
+      return $this->CAUDAL;
+    }
+
+   }
   
   function DiffBetweenNow_and_UltimaActualizacion() {
 	

@@ -44,7 +44,7 @@ else
    $RegistrosDiarios = $Model->RegistrosDiariosById_unidad($Id_unidad);
    foreach ($RegistrosDiarios as $registro) {
        // output data of each row
-       $return=$return. '<tr>  <td>'. $registro->ESTADO. "</td><td>" . $registro->VOLUMEN ."</td> <td>" . $registro->CAUDAL."</td> <td>" . $registro->SENAL ." </td><td>" . $registro->VOLTAJE ."%</td><td>" . $registro->DATETIME ."</td></tr>";
+       $return=$return. '<tr>  <td>'. $registro->ESTADO. "</td><td>" . $registro->VOLUMEN ."</td> <td>" . $registro->get_CaudalEnLitros()."</td> <td>" . $registro->SENAL ." </td><td>" . $registro->VOLTAJE ."%</td><td>" . $registro->DATETIME ."</td></tr>";
    }
    $return=$return. '</tbody></table>';
 
