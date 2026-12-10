@@ -62,7 +62,6 @@ class CuartelesPage extends Page
 	{
 		await appModel.RefreshUnidades();
 		let thisUnidad = new CuartelesTableRow( appModel.Unidades.find(t => t.Id == unidad_id) ) ;
-		let UltimoRegistro = await ThisApp.CuartelesPage.Controller.GetDiarioById( thisUnidad.Id_Last_RegistroDiario );
 		let headers = [ 'Ultimo registro' , ' '];
 		let DataTable = [];
 
@@ -161,13 +160,13 @@ class CuartelesPage extends Page
 	{
     	let SMSforthisUnit = await this.Controller.GetSMSforthisUnit(id_unidad);
 
-			let headers = [   '<table class="table" > <thead >',
-								'<th scope="col">Id</th>',
-								'<th scope="col">SMS</th>',
-								'<th scope="col">Recibido</th>',
-								'<th scope="col">CreateTime</th>',
-								'<th scope="col"></th>',
-								'</thead><tbody>'];
+			let headers = [   '',
+								'Id',
+								'SMS',
+								'Recibido',
+								'CreateTime',
+								''
+								];
 		let DataTable = [];
 		
 		if(SMSforthisUnit){

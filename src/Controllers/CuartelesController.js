@@ -48,12 +48,12 @@ class CuartelesController {
 
 		document.getElementById("RegistrosDiariosTable").innerHTML= '<div class="spinner-border text-success" role="status"><span class="visually-hidden">Loading...</span></div>';	
 
-		var URL = UrlBase +"/ApiController/RegistrosDiarios/RegistrosDiariosGet.php"
+		var URL = UrlBase +"/ApiController/RegistrosDiarios/Get.php"
 
 		$.ajax({
             url:URL,    //the page containing php script
             type: "get",    //request 
-			dataType:'text',
+			dataType:'json',
 			data:
 				{
             		Id_unidad: id_unidad,
@@ -61,9 +61,20 @@ class CuartelesController {
 			
 		    	success: 
 				function(result){
+				let RegistrosDiarios = [];
+				let unidad = appModel.Unidades.find( u => u.Id == id_unidad )
+				result.forEach(element => {
+					RegistrosDiarios.push( new RegistroDiarioTableRow( element, unidad ));
+				});
 
-				let table = new DataTable("#TablaRegistros");
-				document.getElementById("RegistrosDiariosTable").innerHTML= result;
+				new DataTable("#TablaRegistros");
+				let headers =  Object.keys(RegistrosDiarios[0]);
+				let table = ThisApp.CuartelesPage.RenderTable( headers, RegistrosDiarios);
+				table.id = 'TablaRegistros';
+				RegistrosDiarios.sort((a, b) => Date.parse(b["DATETIME"]) - Date.parse(a["DATETIME"]) ); 
+
+				document.getElementById("RegistrosDiariosTable").replaceChildren(table);
+
 				$(document).ready(function(){
 				$('#TablaRegistros').dataTable();
 				});

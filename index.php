@@ -33,6 +33,7 @@
 		<script src="src/Views/EventCenterPage.js"></script>
 		<script src="src/Views/CuartelesPage/CuartelesPage.js"></script>
 		<script src="src/Views/CuartelesPage/CuartelesTableRow.js"></script>
+		<script src="src/Views/CuartelesPage/RegistroDiarioTableRow.js"></script>
 		<script src="src/Views/ChecklistPage.js"></script>
 		<script src="src/Controllers/RfvTicketController.js"></script>
 		<script src="src/Controllers/CuartelesController.js"></script>
