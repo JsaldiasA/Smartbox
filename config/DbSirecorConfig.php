@@ -3,8 +3,8 @@
 class DbSirecorConfig {
 
   public  $servername = "localhost:3306";
-  public  $username = "root";
-  public  $password = "";
+  public  $username = "usuario";
+  public  $password = "eco3spa";
   public  $dbname = "sirecor";	
 
   //function __construct() {  }	
