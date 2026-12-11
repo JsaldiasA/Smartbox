@@ -301,7 +301,7 @@ class CuartelesPage extends Page
 					
 					switch (cuartel.Interface) {
 						case null:
-						case "OFF":
+						case "0":
 							AbirBtn.setAttribute( "onclick", `FunctionComandosMilesight('Abrir V0','${unidad["tag"]}')`) ;
 							CerrarBtn.setAttribute( "onclick", `FunctionComandosMilesight('Cerrar V0','${unidad["tag"]}')`);
 
@@ -309,11 +309,11 @@ class CuartelesPage extends Page
 							ComandosMilesightDefault = appModel.Comandos_Milesight.filter(C => C.Default == 1 || C.Default == null);
 							break;
 
-						case "OFF":
+						case "0":
 							ComandosMilesightDefault = appModel.Comandos_Milesight.filter(C => C.Interface == 0 || C.Interface == null);
 							break;
 
-						case "ON":
+						case "1":
 							AbirBtn.setAttribute( "onclick", `FunctionComandosMilesight('Abrir V1','${unidad["tag"]}')`) ;
 							CerrarBtn.setAttribute( "onclick", `FunctionComandosMilesight('Cerrar V1','${unidad["tag"]}')`);
 							ComandosMilesightDefault = appModel.Comandos_Milesight.filter(C => C.Interface == 1 || C.Interface == null);

@@ -262,7 +262,13 @@ function GetTicketPriority( )
 		Reasons:[{Id: "3",Name:"Bateria baja"},{Id: "4",Name:"Sin condit"},{Id: "6",Name:"Sin choco"},{Id: "7",Name:"Fuga agua"},{Id: "8",Name:"Caja de energizacion"},{Id: "9",Name:"otro"}]
 		};
 
-		Priorities = [PrioridadGrave,PrioridadMedia,PrioridadBaja]
+	   const PrioridadMantencion = {
+		Id: "4",
+		Name: "Mantencion",
+		Reasons:[{Id: "11",Name:"Falta Mantencion"}]
+		};
+
+		Priorities = [PrioridadGrave,PrioridadMedia,PrioridadBaja,PrioridadMantencion]
 
   	return Priorities;
   
@@ -873,32 +879,6 @@ function FunctionUpdateTicketPost( id_ticket )
 		}
 	}
 
-	 function GetTicketPriority( )
-{
-
-		const PrioridadGrave = {
-		Id: "1",
-		Name: "Alta",
-		Reasons:[{Id: "1",Name:"Desconectado"},{Id: "2",Name:"No Abre"}]
-		};
-
-		const PrioridadMedia = {
-		Id: "2",
-		Name: "Media",
-		Reasons:[{Id: "10",Name:"No marca"}]
-		};
-
-		const PrioridadBaja = {
-		Id: "3",
-		Name: "Baja",
-		Reasons:[{Id: "3",Name:"Bateria baja"},{Id: "4",Name:"Sin condit"},{Id: "6",Name:"Sin choco"},{Id: "7",Name:"Fuga agua"},{Id: "8",Name:"Caja de energizacion"},{Id: "9",Name:"otro"}]
-		};
-
-		Priorities = [PrioridadGrave,PrioridadMedia,PrioridadBaja]
-
-  	return Priorities;
-  
-}
 
 function priorityColorText( Id_TicketPriority, text)
 {
@@ -916,6 +896,10 @@ function priorityColorText( Id_TicketPriority, text)
 	case '3':
 
 		return `<div class="text-success"><b> ${text} </b></div>`
+	
+	case '4':
+
+		return `<div class="text-info"><b> ${text} </b></div>`
 	
 	default:
 		// Code to execute if expression matches no cases
