@@ -12,7 +12,7 @@ ThisApp.init();
 
 
 
-
+// test http://localhost/get.php?name=863427045224574:[h]38V0C0S26Vt100
 
 
 
