@@ -1,5 +1,5 @@
 <?php
-class EstanquesDbEntity {
+class estanquesDbEntity {
 	
 public $Id;
 public $Id_unidad;
