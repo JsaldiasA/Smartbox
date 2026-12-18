@@ -72,11 +72,12 @@ if (isset($_GET['name']) )
   }
 
 
-  if (str_contains($ESTADO, '[h]')) {
-    echo "Estanque sensor nivel detectado";
-}
+
 
   $unidadObj = $model->MYSQLSelectWHERE('unidad','tag',$UNIDAD)[0];
+
+
+
   if( is_null($unidadObj) ) // new unit
     {
     $sql =  "INSERT INTO sirecor.unidad
@@ -230,6 +231,17 @@ if (isset($_GET['name']) )
         }
 
     }
+}
+// is new Estanque
+  if (str_contains($ESTADO, '[h]')) {
+    
+  $Estanque = $model->MYSQLSelectWHERE('estanques','Id_unidad',$unidadObj->Id)[0];
+
+  $AlturaMedida = substr($ESTADO, 3);
+  $Estanque->AlturaMedida =  $AlturaMedida;
+  
+   $model->MYSQLUpdate('estanques', $Estanque);
+  
 }
 
 if( isset($_GET['Evento']) )
