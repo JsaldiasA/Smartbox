@@ -71,6 +71,11 @@ if (isset($_GET['name']) )
     $VOLTAJE="0";
   }
 
+
+  if (str_contains($ESTADO, '[h]')) {
+    echo "Estanque sensor nivel detectado";
+}
+
   $unidadObj = $model->MYSQLSelectWHERE('unidad','tag',$UNIDAD)[0];
   if( is_null($unidadObj) ) // new unit
     {
