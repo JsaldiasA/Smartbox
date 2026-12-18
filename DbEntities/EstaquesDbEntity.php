@@ -5,7 +5,7 @@ public $Id;
 public $Id_unidad;
 public $AlturaMedida;
 public $Altura;
-public $Id_cuartel
+public $Id_cuartel;
 
 }
 //testing 
